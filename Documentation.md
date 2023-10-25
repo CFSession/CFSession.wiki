@@ -112,6 +112,16 @@ sudo apt install xvfb
 
 ## Run the script
 assume your python script is named `myScraper.py`
+```py
+#myScraper.py
+import CFSession
+
+if __name__ == "__main__": 
+    session = CFSession.cfSession()
+    res = session.get("https://nowsecure.nl") #A Cloudflare protected site
+    print(res.content)
+```
+
 then just simply run it as 
 ```
 xvfb-run myScraper.py
