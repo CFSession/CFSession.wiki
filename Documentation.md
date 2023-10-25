@@ -30,7 +30,7 @@ session = CFSession.cfSession(headless_mode=True)
 ```
 ----
 If this method is seemingly stuck or not working
-`Check here for an alternative `
+[Check here for an alternative](#running-on-a-headless-environment)
 
 ## Requests Session inside cfSession
 You can also use the original `requests.Session()` inside `CFSession.cfSession()`
@@ -102,4 +102,18 @@ Initializes  `CFSession.cf.CFBypass`
 What this does is search for the webpage's title and will keep it open if it is always matching.  If the title has changed and no longer matching then it will close the browser and automatically collect the session cookies.
 
 # Running on a Headless environment
-Most of the time you are running a program that might have to run in a non-desktop environment, 
+If `headless_mode` does not work, or fails to bypass, you can use `xvfb` to run the python script under a headless virtual desktop
+
+## Install xvfb
+```
+sudo apt update
+sudo apt install xvfb
+```
+
+## Run the script
+assume your python script is named `myScraper.py`
+then just simply run it as 
+```
+xvfb-run myScraper.py
+```
+And the python script will work just as how it would if ran in a desktop environment.
