@@ -23,6 +23,15 @@ if __name__ == "__main__":
         res = session.get("https://nowsecure.nl")
         print(res.content)
 ```
+----
+headless mode can be enabled for the chromedriver but it might have lower bypass success rate. 
+```py
+session = CFSession.cfSession(headless_mode=True)
+```
+----
+If this method is seemingly stuck or not working
+`Check here for an alternative `
+
 ## Requests Session inside cfSession
 You can also use the original `requests.Session()` inside `CFSession.cfSession()`
 ```py
@@ -92,3 +101,5 @@ Initializes  `CFSession.cf.CFBypass`
 ```
 What this does is search for the webpage's title and will keep it open if it is always matching.  If the title has changed and no longer matching then it will close the browser and automatically collect the session cookies.
 
+# Running on a Headless environment
+Most of the time you are running a program that might have to run in a non-desktop environment, 
