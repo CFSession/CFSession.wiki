@@ -1,13 +1,10 @@
-## What is CFSession
+# What is CFSession
 
 CFSession is an extension of [requests](https://github.com/psf/requests) that utilizes [undetected-chromedriver](https://github.com/ultrafunkamsterdam/undetected-chromedriver) to try and bypass IUAM cloudflare gateway so you can scrape the website just as how you would with requests.
 
 **This wiki is valid for CFSesson V1.3**
 
-## Usage examples
-
-
-### Basic usage
+# Basic usage
 Initialize the `.cfSession()` to create a session
 ```py
 import CFSession
@@ -26,7 +23,7 @@ if __name__ == "__main__":
         res = session.get("https://nowsecure.nl")
         print(res.content)
 ```
-### Requests Session inside cfSession
+## Requests Session inside cfSession
 You can also use the original `requests.Session()` inside `CFSession.cfSession()`
 ```py
 import CFSession
@@ -37,8 +34,8 @@ as of CFSession v1.3, cfSession will treat http error code 503 and 405 as cloudf
 
 If you are expecting these errors then it might make sense to use this method
 
-## Advanced usage
-### cfDirectory 
+# Advanced usage
+## cfDirectory 
 `cfDirectory` is used to modify the directory of the cookies during the bypass process.
 ```py
 from CFSession import cfDirectory, cfSession
@@ -63,3 +60,35 @@ from CFSession import cfDirectory, cfSession
 directory = cfDirectory(chromedriver_path="chromedriver.exe")
 session = cfSession(directory=directory)
 ```
+## cfSimulacrum
+This is a special instance of `cfSession` where you are able to customize the internal workings of `CFSession`.
+You are able to set your own functionality and directly access to Selenium drivers.
+
+```py
+from CFSession import cfSimulacrum
+
+if __name__ == "__main__": #This line is still needed for windows on libraries still using undetected-chromedriver<=3.1.3
+    simSession = cfSimulacrum()
+    simSession.copen("https://www.youtube.com/watch?v=fgkgL8Z6z-c") #this function returns CFSession.cf.SiteBrowserProcess
+    simSession.find() #this function returns CFSession.cf.CFBypass
+    simSession.search(target_title=["NOMA - Brain Power - YouTube"]) #The browser will stay open if the title remains unchanged
+```
+### .copen()
+```py
+.copen(url, *args, **kwargs)
+``` 
+initializes `CFSession.cf.SiteBrowserProcess`
+and opens the url provided.
+
+### .find()
+```py
+.find()
+```
+Initializes  `CFSession.cf.CFBypass`
+
+### .search()
+```py
+.search(target_title: str | list)
+```
+What this does is search for the webpage's title and will keep it open if it is always matching.  If the title has changed and no longer matching then it will close the browser and automatically collect the session cookies.
+
