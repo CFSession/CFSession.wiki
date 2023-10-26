@@ -69,6 +69,33 @@ from CFSession import cfDirectory, cfSession
 directory = cfDirectory(chromedriver_path="chromedriver.exe")
 session = cfSession(directory=directory)
 ```
+
+## Options
+You can create an `Options()` instance to modify the behaviour of CFSession
+
+```py
+options = Options(
+        proxy: dict = {},
+        headless: bool = False,
+        ignore_defaults: bool = False,
+        chrome_options: uc.ChromeOptions = None,
+        desired_capabilities: DesiredCapabilities = None,
+)
+session = cfSession(options=options)
+```
+
+`ChromeOptions` can be modified according to your own setting
+
+```py
+from CFSession import Options, cfSession
+import undetected_chromedriver as uc
+
+options = Options()
+options.chrome_options = uc.ChromeOptions()
+options.chrome_options.add_argument(f"--user-data-dir={...}") #Example argument
+session = cfSession(options=options)
+```
+
 ## cfSimulacrum
 This is a special instance of `cfSession` where you are able to customize the internal workings of `CFSession`.
 You are able to set your own functionality and directly access to Selenium drivers.
