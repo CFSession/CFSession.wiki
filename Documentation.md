@@ -23,6 +23,11 @@ if __name__ == "__main__":
         res = session.get("https://nowsecure.nl")
         print(res.content)
 ```
+
+**Note: During the CFBypass process, you do not have to touch anything. The program will automatically do its own thing based on timing**
+
+
+
 ----
 headless mode can be enabled for the chromedriver but it might have lower bypass success rate. 
 ```py
@@ -154,3 +159,19 @@ then just simply run it as
 xvfb-run myScraper.py
 ```
 And the python script will work just as how it would if ran in a desktop environment.
+
+# Developer Tools
+
+## Debug Mode
+If you want to view the logs you can do:
+```py
+from CFSession import cfSession
+from CFSession import cf
+
+cf.DEBUG = True #Enable debug mode
+
+if __name__ == "__main__": 
+    with cfSession() as session:
+        res = session.get("https://nowsecure.nl")
+        print(res.content)
+```
