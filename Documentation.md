@@ -2,7 +2,7 @@
 
 CFSession is an extension of [requests](https://github.com/psf/requests) that utilizes [undetected-chromedriver](https://github.com/ultrafunkamsterdam/undetected-chromedriver) to try and bypass IUAM cloudflare gateway so you can scrape the website just as how you would with requests.
 
-**This wiki is valid for CFSesson V1.3**
+**This wiki is valid for CFSesson V1.3 and up**
 
 # Basic usage
 Initialize the `.cfSession()` to create a session
