@@ -156,7 +156,7 @@ if __name__ == "__main__":
 
 then just simply run it as 
 ```
-xvfb-run myScraper.py
+xvfb-run python3 myScraper.py
 ```
 And the python script will work just as how it would if ran in a desktop environment.
 
