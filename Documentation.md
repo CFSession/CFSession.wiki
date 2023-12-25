@@ -44,9 +44,7 @@ import CFSession
 cf_session_instance = CFSession.cfSession()
 requests_session_instance = cf_session_instance.session
 ```
-as of CFSession v1.3, cfSession will treat http error code 503 and 405 as cloudflare blocks and might falsely run the bypass process if it detects these codes. 
-
-If you are expecting these errors then it might make sense to use this method
+~as of CFSession v1.3, cfSession will treat http error code 503 and 405 as cloudflare blocks and might falsely run the bypass process if it detects these codes.~ **(This is no longer true as of v1.4.1)**
 
 # Advanced usage
 ## cfDirectory 
@@ -200,7 +198,7 @@ Proxy(
 - password (str): The password for proxy authentication.
 - host (str, optional): The protocol or host target for the proxy (e.g., 'http', 'https')
 
-Set your `host` to give proxy for a specific scheme and or host
+You can also set your `host` to give proxy for a specific scheme and or host
 
 **e.g.**
 ```py
@@ -214,7 +212,7 @@ Proxy(
     host = 'https://10.1.10.2'
 )
 ```
-This behavior is similar to [requests](https://requests.readthedocs.io/en/latest/user/advanced.html?proxies:~:text=To%20give%20a%20proxy%20for%20a%20specific%20scheme%20and%20host%2C%20use%20the%20scheme%3A//hostname%20form%20for%20the%20key.%20This%20will%20match%20for%20any%20request%20to%20the%20given%20scheme%20and%20exact%20hostname.#:~:text=To%20give%20a%20proxy%20for%20a%20specific%20scheme%20and%20host%2C%20use%20the%20scheme%3A//hostname%20form%20for%20the%20key.%20This%20will%20match%20for%20any%20request%20to%20the%20given%20scheme%20and%20exact%20hostname.) and is also supported by [SeleniumWire](https://github.com/wkeeling/selenium-wire?tab=readme-ov-file#proxies)
+This behavior is similar to [requests](https://requests.readthedocs.io/en/latest/user/advanced/#proxies) and is also supported by [SeleniumWire](https://github.com/wkeeling/selenium-wire?tab=readme-ov-file#proxies)
 
 
 ### Additional proxy configuration
