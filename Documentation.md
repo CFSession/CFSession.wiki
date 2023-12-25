@@ -2,7 +2,7 @@
 
 CFSession is an extension of [requests](https://github.com/psf/requests) that utilizes [undetected-chromedriver](https://github.com/ultrafunkamsterdam/undetected-chromedriver) to try and bypass IUAM cloudflare gateway so you can scrape the website just as how you would with requests.
 
-**This wiki is valid for CFSesson V1.3 and up**
+**This wiki is valid for CFSesson V1.5 and up**
 
 # Basic usage
 Initialize the `.cfSession()` to create a session
@@ -100,6 +100,135 @@ options.chrome_options = uc.ChromeOptions()
 options.chrome_options.add_argument(f"--user-data-dir={...}") #Example argument
 session = cfSession(options=options)
 ```
+
+## Proxies
+The `Proxy()` class was added in `CFSession V1.5` to streamline and simplify the process of applying proxies across two distinct libraries (requests and selenium) which cfSession is using. This addition was made to make proxy implementation more intuitive and simplier.
+
+### Install SeleniumWire Certificate
+
+CFSession utilizes `SeleniumWire` in order to gain seemless proxy configuration. 
+However this convenience comes at a cost of Certificate errors due to `SeleniumWire` using its own certicate. <br> To fix this we simply need to install SeleniumWire's own certificate to reduce errors while using Proxies.
+
+
+<font size='5'>First extract the certificate</font>
+
+**CFToolkit method:**
+```py
+from CFSession import cftoolkit
+cftoolkit.extract_swire_certificate()
+```
+
+**SeleniumWire method:**
+```
+python3 -m seleniumwire extractcert
+```
+<font size='5'>After extraction then install the certificate which is located at your current working directory</font>
+
+**Ubuntu/Debian:**
+> Follow [this guide](https://ubuntu.com/server/docs/security-trust-store)
+
+**Windows:**
+> Double click the certfile and click `install certificate`
+
+**I dont want to:**
+
+> If you do not want to install the `SeleniumWire` certificate then simply do:
+```py
+from CFSession import Options
+options = Options(
+    ignore_cert_errors = True
+)
+```
+> Note: Some AV has firewalls that blocks unknown or untrustworthy certificates and requires you to manually install them on to your respective firewall/antivirus.
+
+
+### Proxy Configuration
+**Format: `{'{Scheme/Host Target}': '{proxyProtocol}://{username}:{password}@{hostname}:{PORT}'}`**
+```py
+Proxy(
+    proxy: dict = None,
+    proxy_hostname: str = None,
+    proxy_scheme: str = None
+    proxy_port : int = None,
+    username: str = None,
+    password: str = None,
+    host: str = ['https','http'],
+    resolve_by_proxy: bool = True
+) -> CFSession.Proxy
+```
+
+**Basic Usage:** 
+```py
+from CFSession import Options, Proxy
+proxy = Proxy({'https':'socks5://user:password@hostname.example:PORT'})
+options = Options(proxy=proxy)
+# OR
+# options.proxy = proxy
+```
+
+> Note: `Proxy` is also compatible requests. 
+> **e.g.**
+```py
+import requests
+proxy = Proxy({'https':'socks5://user:password@hostname.example:PORT'})
+requests.get(proxies=proxy)
+```
+
+> If the `proxy` dictionary is provided, it takes precedence over individual proxy details. If `proxy` is not provided, both `proxy_hostname` and `proxy_port` must be specified.
+>
+> You cannot use the `proxy` parameters and the `proxy_hostname`, `proxy_port` parameters simulatenously and will throw a `ProxyConfigurationError` if done otherwise.
+
+### Explicit proxy configuration
+
+If you want to set your proxy explicitly then you can also do it this way: 
+
+```py
+Proxy(
+    proxy_hostname = '10.0.0.1',
+    proxy_scheme = 'socks5'
+    proxy_port = '1008',
+    #Optional but fill if required
+    username = 'user',
+    passowrd = 'password',
+    host = ['https','http']
+)
+```
+- proxy_hostname (str): The hostname or IP address of the proxy.
+- proxy_scheme (str): The scheme of your proxy
+- proxy_port (int): The port number of the proxy.
+- username (str): The username for proxy authentication.
+- password (str): The password for proxy authentication.
+- host (str, optional): The protocol or host target for the proxy (e.g., 'http', 'https')
+
+Set your `host` to give proxy for a specific scheme and or host
+
+**e.g.**
+```py
+Proxy(
+    proxy_hostname = '10.0.0.1',
+    proxy_scheme = 'socks5',
+    proxy_port = '1008',
+    #Optional but fill if required
+    username = 'user',
+    passowrd = 'password',
+    host = 'https://10.1.10.2'
+)
+```
+This behavior is similar to [requests](https://requests.readthedocs.io/en/latest/user/advanced.html?proxies:~:text=To%20give%20a%20proxy%20for%20a%20specific%20scheme%20and%20host%2C%20use%20the%20scheme%3A//hostname%20form%20for%20the%20key.%20This%20will%20match%20for%20any%20request%20to%20the%20given%20scheme%20and%20exact%20hostname.#:~:text=To%20give%20a%20proxy%20for%20a%20specific%20scheme%20and%20host%2C%20use%20the%20scheme%3A//hostname%20form%20for%20the%20key.%20This%20will%20match%20for%20any%20request%20to%20the%20given%20scheme%20and%20exact%20hostname.) and is also supported by [SeleniumWire](https://github.com/wkeeling/selenium-wire?tab=readme-ov-file#proxies)
+
+
+### Additional proxy configuration
+```py
+Proxy(
+    resolve_by_proxy: bool = True
+)
+```
+
+`resolve_by_proxy` is an argument that allows whether DNS resolution is to happen by the client or by proxy when using `socks5` scheme.
+
+If `True`, it replaces your scheme to `socks5h` when using the `socks5` protocol.
+
+You can test your proxy configuration by calling the `.test_proxy()` method on the Proxy instance
 
 ## cfSimulacrum
 This is a special instance of `cfSession` where you are able to customize the internal workings of `CFSession`.
