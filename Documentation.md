@@ -43,7 +43,11 @@ You can also use the original `requests.Session()` inside `CFSession.cfSession()
 import CFSession
 cf_session_instance = CFSession.cfSession()
 requests_session_instance = cf_session_instance.session
+
+response = requests_session_instance.get("example.com")
+print(response.status_code)
 ```
+
 ~as of CFSession v1.3, cfSession will treat http error code 503 and 405 as cloudflare blocks and might falsely run the bypass process if it detects these codes.~ **(This is no longer true as of v1.4.1)**
 
 # Advanced usage
