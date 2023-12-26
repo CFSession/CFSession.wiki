@@ -44,7 +44,7 @@ import CFSession
 cf_session_instance = CFSession.cfSession()
 requests_session_instance = cf_session_instance.session
 
-response = requests_session_instance.get("example.com")
+response = requests_session_instance.get("https://example.com")
 print(response.status_code)
 ```
 
