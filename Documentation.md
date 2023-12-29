@@ -168,7 +168,7 @@ options = Options(proxy=proxy)
 # options.proxy = proxy
 ```
 
-> Note: `Proxy` is also compatible requests. 
+> Note: `Proxy` is also compatible with requests. 
 > **e.g.**
 ```py
 import requests
