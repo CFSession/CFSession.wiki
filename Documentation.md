@@ -172,7 +172,7 @@ options = Options(proxy=proxy)
 > **e.g.**
 ```py
 import requests
-proxy = Proxy({'https':'socks5://user:password@hostname.example:PORT'})
+proxy = Proxy({'https':'socks5://user:password@hostname.example:PORT', 'http':'socks5://user:password@hostname.example:PORT'})
 requests.get(proxies=proxy)
 ```
 
@@ -200,7 +200,7 @@ Proxy(
 - proxy_port (int): The port number of the proxy.
 - username (str): The username for proxy authentication.
 - password (str): The password for proxy authentication.
-- host (str, optional): The protocol or host target for the proxy (e.g., 'http', 'https')
+- host (str, optional): The protocol or host target of the website to use proxy on (e.g., 'http', 'https')
 
 You can also set your `host` to give proxy for a specific scheme and or host
 
@@ -216,7 +216,8 @@ Proxy(
     host = 'https://10.1.10.2'
 )
 ```
-This behavior is similar to [requests](https://requests.readthedocs.io/en/latest/user/advanced/#proxies) and is also supported by [SeleniumWire](https://github.com/wkeeling/selenium-wire?tab=readme-ov-file#proxies)
+
+The proxy setup is similar to [requests](https://requests.readthedocs.io/en/latest/user/advanced/#proxies) and is also supported by [SeleniumWire](https://github.com/wkeeling/selenium-wire?tab=readme-ov-file#proxies)
 
 
 ### Additional proxy configuration
