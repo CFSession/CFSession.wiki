@@ -162,7 +162,7 @@ Proxy(
 **Basic Usage:** 
 ```py
 from CFSession import Options, Proxy
-proxy = Proxy({'https':'socks5://user:password@hostname.example:PORT'})
+proxy = Proxy({'https':'socks5://user:password@hostname.example:PORT', 'http':'socks5://user:password@hostname.example:PORT'})
 options = Options(proxy=proxy)
 # OR
 # options.proxy = proxy
